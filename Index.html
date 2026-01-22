@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MR.LUCK</title>
+
+  <!-- Manifesto PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0F9D58" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0F9D58;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .card {
+      background: #ffffff;
+      color: #000;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: #0F9D58;
+      color: white;
+      font-size: 16px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>MR.LUCK 🍀</h1>
+    <p>Gestão de banca inteligente</p>
+
+    <input type="number" id="banca" placeholder="Digite sua banca" />
+    <button onclick="salvarBanca()">Salvar banca</button>
+
+    <p id="info"></p>
+
+    <button onclick="win()">WIN</button>
+    <button onclick="loss()">LOSS</button>
+  </div>
+
+  <script>
+    let banca = Number(localStorage.getItem('banca')) || 0;
+    let lucro = Number(localStorage.getItem('lucro')) || 0;
+
+    atualizar();
+
+    function salvarBanca() {
+      banca = Number(document.getElementById('banca').value);
+      localStorage.setItem('banca', banca);
+      atualizar();
+    }
+
+    function win() {
+      let stake = banca * 0.02;
+      banca += stake;
+      lucro += stake;
+      salvar();
+    }
+
+    function loss() {
+      let stake = banca * 0.02;
+      banca -= stake;
+      lucro -= stake;
+      salvar();
+    }
+
+    function salvar() {
+      localStorage.setItem('banca', banca);
+      localStorage.setItem('lucro', lucro);
+      atualizar();
+    }
+
+    function atualizar() {
+      document.getElementById('info').innerText = `Banca: R$ ${banca.toFixed(2)} | Lucro: R$ ${lucro.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
